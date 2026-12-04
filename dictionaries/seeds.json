@@ -1,0 +1,6 @@
+{
+  "_note": "Draft seed words, to be approved before training. Multi-word terms use underscores, as produced by the phrase step. The bare word 'flexibility' is excluded because 10-Ks use it mostly in a financial sense.",
+  "family_care": ["childcare", "child_care", "parental_leave", "maternity", "paternity", "caregiver", "caregiving", "family_leave", "adoption", "fertility", "dependent_care", "elder_care"],
+  "wellbeing": ["wellbeing", "well_being", "wellness", "mental_health", "employee_assistance", "emotional", "burnout"],
+  "flexibility": ["flexible_work", "flexible_schedule", "work_life_balance", "hybrid", "remote_work", "telecommute"]
+}
