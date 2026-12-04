@@ -1,0 +1,11 @@
+{
+  "filings": 7905,
+  "downloaded": 7904,
+  "firms": 1437,
+  "item1_found": 0.953,
+  "hc_heading": 0.942,
+  "employees_parsed": 0.963,
+  "hc_words_median": 689,
+  "requests": 11158,
+  "request_errors": 5
+}
