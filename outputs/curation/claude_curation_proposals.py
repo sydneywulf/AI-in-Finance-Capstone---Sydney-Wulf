@@ -1,0 +1,16 @@
+R={ # word: reason (removed); anything unlisted and unlabelled = keep
+'family_building_benefit':'family formation','generous_pay_time':'generic paid time off','counseling_assistance':'worker wellbeing, not dependent care',
+'charity_matching':'unrelated','health_saving_account_flexible':'generic benefit (HSA/FSA)','disability_coverage':'generic insurance (short- and long-term)',
+'hospital_indemnity':'insurance','leave_program':'generic (also unions, furlough)','charitable_gift_matching':'unrelated','death_benefit':'insurance',
+'tobacco_cessation':'worker wellbeing','health_saving_account_flexible_spending_account':'generic benefit (HSA/FSA)',
+'flexible_work_schedule_employee_assistance_program':'flexibility and wellbeing terms only, no dependent-care term','identity_theft_protection':'unrelated',
+'vaping':'unrelated','flexible_saving_account_pay_time':'generic benefit (FSA, PTO)','disability_program':'generic disability insurance',
+'work_arrangement':'ambiguous (also contingent work arrangements)','feasible':'generic','work_policy':'generic','option':'generic',
+'in_office':'office attendance or COVID safety','transition_remote':'COVID shift to remote, not a policy offered',
+'work_from_home_status':'COVID shift to remote, not a policy offered','implement_additional_safety_measure':'COVID operations','relax':'generic',
+'office_worker':'generic','synchronous_asynchronous':'training delivery','week':'generic','meet_customer_commitment':'unrelated',
+'financial_wellness':'financial, outside the definition','financial_wellbeing':'financial, outside the definition','health_resource':'generic',
+'mental':'fragment, ambiguous','preventive_care':'medical plan benefit','subscription':'generic','work_life':'work-life balance belongs to flexibility',
+'health':'generic','headspace':'brand name (named entity)','peace_mind':'generic ("peace of mind" about insurance)','family':'generic',
+'tool_resource_help':'generic','preventative_care':'medical plan benefit','healthcare_need':'generic','webinar':'generic','health_welfare':'generic benefit plan',
+'comprehensive_suite':'generic','holistic':'ambiguous (also talent management)'}
