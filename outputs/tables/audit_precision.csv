@@ -1,0 +1,5 @@
+pool,researcher,claude,n
+expansion,0.44,0.48,25
+missed,0.12,0.08,25
+seed,0.8,0.8,25
+wellbeing,0.4,0.48,25
