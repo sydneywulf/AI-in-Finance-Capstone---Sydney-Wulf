@@ -67,3 +67,12 @@ Every methodological choice, with its reason and date. Decisions marked **(pre-s
 | 2026-12-05 | **Specificity results:** concrete care commitment (10.2% of filings): growth theta -0.0003 (p 0.97), level +2.2% (p 0.61), Holm 1.0; controlling for care talk also null; ROA null; Q: indicator +1.5% (p 0.16), intensity +0.57% per SD (p 0.06). outputs/tables/dml_specificity.csv | Commitments do not predict productivity either |
 | 2026-12-05 | **Portfolio (exploratory, survivors, 63 months, about 1,100 firms):** long-short high-minus-low industry-adjusted care: EW -9.1% a year (Sharpe -0.52, max drawdown -48%), VW -2.4% (Sharpe -0.23); turnover 28% a year; FF5+momentum alpha EW -0.65%/month (t -1.10), VW -0.34% (t -1.20); costs change little. outputs/tables/portfolio.csv | No evidence of mispricing; direction negative but insignificant |
 | 2026-12-05 | **Robustness (co-primary DML):** growth theta between -0.28 and +0.23 pp across all variants (none significant); level between -1.3% and +2.2% (smallest p 0.10, Li-faithful). Level estimate positive in every single year (0.8% to 2.1%, none significant). Excluding the 4 care-industry firms moves level from +0.3% to +1.8% (p 0.12): care providers combine high care scores with low revenue per employee. outputs/tables/robustness.csv | Null robust; a small positive level association within the noise, below the MDE |
+
+---
+# NEW PROJECT: Disclosed AI exposure (Option 1), from 5 Dec 2026
+
+- 5 Dec: Pivot agreed by Sydney (care null judged not finance-relevant). Care project kept complete as fallback.
+- 5 Dec: Text = 10-K Item 1 (business description), 7,445 firm-years, capped at 150k characters.
+- 5 Dec: Phase-1 parse with spaCy without parser/NER for time (package parse needed >6 GB and ~2 h). Departure for Annex B.
+- 5 Dec: Seed prevalence computed from raw text for selection only (outputs/tables/ai_seed_prevalence.csv). No outcomes touched.
+- 5 Dec (PROPOSED, awaiting Sydney): co-primary = sales growth (panel DML) and post-ChatGPT return (FY2021 cross-section DML), Holm; digital contrast dimension; specificity; tech-industry controls. See docs/analysis_plan_ai.md.
