@@ -1,6 +1,8 @@
 {
-  "_note": "Draft seed words, to be approved before training. Multi-word terms use underscores, as produced by the phrase step. The bare word 'flexibility' is excluded because 10-Ks use it mostly in a financial sense.",
-  "family_care": ["childcare", "child_care", "parental_leave", "maternity", "paternity", "caregiver", "caregiving", "family_leave", "adoption", "fertility", "dependent_care", "elder_care"],
-  "wellbeing": ["wellbeing", "well_being", "wellness", "mental_health", "employee_assistance", "emotional", "burnout"],
-  "flexibility": ["flexible_work", "flexible_schedule", "work_life_balance", "hybrid", "remote_work", "telecommute"]
+  "_note": "Seed words approved 5 Dec 2026 after the method discussion. Dimensions follow the care externality (which part of the worker's care burden the firm takes over); wording from the BLS National Compensation Survey benefit categories; each seed passed Li et al.'s two criteria in an exploratory word2vec model (in vocabulary; neighbours unambiguously about care). Multi-word terms use underscores. Final check against the vocabulary of the real model before expansion.",
+  "dependent_care": ["childcare", "child_care", "parental_leave", "paid_parental_leave", "family_leave", "maternity", "paternity", "adoption_leave", "bonding_leave", "caregiver", "caregiving", "elder_care", "dependent_care", "backup_care"],
+  "time_flexibility": ["flexible_work_arrangements", "flexible_schedules", "flextime", "work_life_balance", "flexibility", "remote_work", "work_from_home", "hybrid_work", "telework", "telecommuting"],
+  "wellbeing_contrast": ["wellbeing", "well_being", "wellness", "mental_health", "employee_assistance_program", "counseling"],
+  "_combined_care_score": ["dependent_care", "time_flexibility"],
+  "_robustness": {"time_flexibility_no_remote": "time_flexibility without remote_work, work_from_home, hybrid_work, telework, telecommuting and their expansions"}
 }

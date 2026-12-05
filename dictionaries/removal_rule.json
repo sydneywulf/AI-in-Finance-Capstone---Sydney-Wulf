@@ -1,0 +1,7 @@
+{
+  "_note": "Pre-specified removal rule, approved 5 Dec 2026 before the dictionary expansion. Applied during curation; every removal is logged with its category. Matching is on the curated word or phrase, not on substrings of care phrases (e.g. paid_parental_leave stays).",
+  "general_compensation_and_insurance": ["medical, dental, vision, life and disability insurance", "retirement, 401(k), pension", "HSA and FSA", "stock purchase plans", "tuition and education assistance", "commuter benefits", "pet insurance", "generic paid time off, vacation and holidays"],
+  "financial_family_formation": ["fertility", "IVF / in vitro", "egg freezing", "surrogacy", "adoption reimbursement or assistance (adoption leave stays)"],
+  "covid_operations": ["social distancing", "touchless", "contactless", "plexiglass", "screening", "protective equipment", "return-to-office logistics"],
+  "li_et_al_rules": ["named entities", "industry-specific words", "overly general words"]
+}
