@@ -1,0 +1,27 @@
+variant,outcome,theta,se,p,n
+"Li-faithful: exact match, 500 words, no manual curation",y_prod,-0.00119,0.00212,0.57345,4509
+"Li-faithful: exact match, 500 words, no manual curation",y_level,0.02179,0.01334,0.10246,4629
+Exact match (our dictionary),y_prod,0.00039,0.00201,0.84545,4509
+Exact match (our dictionary),y_level,-0.00752,0.01241,0.5445,4629
+Seed-word count,y_prod,0.00233,0.002,0.24394,4509
+Seed-word count,y_level,-0.01294,0.01278,0.31154,4629
+Smaller dictionary (top 25 curated),y_prod,-0.00277,0.00187,0.13778,4509
+Smaller dictionary (top 25 curated),y_level,-0.00071,0.01179,0.95174,4629
+Flexibility without remote-work words,y_prod,-0.00064,0.00185,0.73088,4509
+Flexibility without remote-work words,y_level,0.00522,0.01194,0.66219,4629
+Excluding care-industry firms,y_prod,-0.00225,0.00197,0.25519,4492
+Excluding care-industry firms,y_level,0.01788,0.01136,0.1156,4612
+Main measure (reference),y_prod,-0.0018,0.00196,0.35853,4509
+Main measure (reference),y_level,0.00264,0.01157,0.81947,4629
+Raw weighted count (section length controlled),y_prod,-0.00018,0.00207,0.93106,4509
+Raw weighted count (section length controlled),y_level,0.00707,0.01229,0.56533,4629
+Year FY2020 only,y_prod,-0.00414,0.00631,0.51127,959
+Year FY2020 only,y_level,0.00817,0.01589,0.60696,987
+Year FY2021 only,y_prod,-0.00596,0.00483,0.21755,927
+Year FY2021 only,y_level,0.0174,0.01595,0.27528,962
+Year FY2022 only,y_prod,0.00362,0.00511,0.47888,904
+Year FY2022 only,y_level,0.01106,0.01556,0.47707,926
+Year FY2023 only,y_prod,0.00317,0.00394,0.42102,880
+Year FY2023 only,y_level,0.02056,0.01732,0.23536,899
+Year FY2024 only,y_prod,-0.00177,0.00421,0.67345,839
+Year FY2024 only,y_level,0.01287,0.01638,0.43197,855

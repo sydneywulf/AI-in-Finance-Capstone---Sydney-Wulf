@@ -1,0 +1,13 @@
+outcome,measure,control_talk,theta,se,p,n,p_holm
+y_prod,has_concrete,False,-0.00032,0.00804,0.96818,4509,1.0
+y_prod,specific_care,False,-0.00165,0.0022,0.45146,4509,
+y_prod,has_concrete,True,0.00188,0.00881,0.83139,4509,
+y_level,has_concrete,False,0.02236,0.04372,0.60911,4629,1.0
+y_level,specific_care,False,-1e-05,0.01291,0.99946,4629,
+y_level,has_concrete,True,0.0052,0.04461,0.9072,4629,
+y_roa,has_concrete,False,0.00177,0.00258,0.49275,4448,
+y_roa,specific_care,False,0.00021,0.00071,0.76364,4448,
+y_roa,has_concrete,True,0.00164,0.00277,0.554,4448,
+y_q,has_concrete,False,0.01474,0.01047,0.15914,4497,
+y_q,specific_care,False,0.00566,0.003,0.05981,4497,
+y_q,has_concrete,True,0.01312,0.01113,0.23823,4497,
