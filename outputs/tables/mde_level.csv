@@ -1,0 +1,3 @@
+,n,firms,sd_level,sd_level_resid,controls_r2,sd_care_resid,rho_y,rho_d,design_effect,mde_log_points
+FF12 industry,4629.0,1044.0,0.99,0.509,0.736,0.991,0.725,0.594,2.48,0.0333
+2-digit SIC industry,4629.0,1044.0,0.99,0.485,0.76,0.99,0.718,0.596,2.47,0.0317
