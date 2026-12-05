@@ -1,0 +1,13 @@
+measure,version,auc,coef,z,p
+care,"Main (learned, compound rule)",0.52,0.093,0.57,0.5667
+care,Li-faithful (exact match),0.539,0.129,0.83,0.4083
+care,Seed-word count,0.503,-0.036,-0.19,0.8511
+dependent_care,"Main (learned, compound rule)",0.483,-0.124,-0.6,0.5455
+dependent_care,Li-faithful (exact match),0.51,-0.015,-0.08,0.9357
+dependent_care,Seed-word count,0.511,0.06,0.33,0.7424
+time_flexibility,"Main (learned, compound rule)",0.549,0.212,1.34,0.1788
+time_flexibility,Li-faithful (exact match),0.556,0.158,1.03,0.3046
+time_flexibility,Seed-word count,0.522,-0.086,-0.56,0.5729
+wellbeing_contrast,"Main (learned, compound rule)",0.547,0.051,0.37,0.7138
+wellbeing_contrast,Li-faithful (exact match),0.55,0.089,0.57,0.5698
+wellbeing_contrast,Seed-word count,0.546,-0.037,-0.27,0.7835
