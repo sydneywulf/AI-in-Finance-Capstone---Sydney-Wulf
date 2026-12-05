@@ -159,6 +159,9 @@ def build_panel() -> pd.DataFrame:
     p["labour_int"] = p["employees"] / pos(p["Assets"]) * 1e6
     p["ff12"] = p["sic"].dropna().astype(int).map(ff12).reindex(p.index)
     p["fin_util"] = p["sic"].between(6000, 6999) | p["sic"].between(4900, 4999)
+    from .female_share import female_share
+    p["female_share"] = p["sic"].dropna().astype(int).map(female_share).reindex(p.index)
+    p["care_industry"] = p["sic"].isin([8351, 8082, 8361])
 
     p = p.sort_values(["cik", "fy"])
     g = p.groupby("cik")
@@ -173,7 +176,7 @@ def build_panel() -> pd.DataFrame:
     p = p.merge(sc, on=["cik", "fy"], how="left")
     keep = ["cik", "fy", "sic", "ff12", "fin_util", "hc_words", "hc_method", "employees", "revenue",
             "log_assets", "log_emp", "log_rev_emp", "roa", "leverage", "rd_int", "rd_missing", "q", "log_q",
-            "labour_int", "sales_growth", "y_prod", "y_roa", "y_q"] + [c for c in sc.columns if c.startswith("seed_")]
+            "labour_int", "female_share", "care_industry", "sales_growth", "y_prod", "y_roa", "y_q"] + [c for c in sc.columns if c.startswith("seed_")]
     return p[keep]
 
 
