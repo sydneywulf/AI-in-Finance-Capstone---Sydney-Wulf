@@ -1,7 +1,43 @@
 {
-  "_note": "Pre-specified removal rule, approved 5 Dec 2026 before the dictionary expansion. Applied during curation; every removal is logged with its category. Matching is on the curated word or phrase, not on substrings of care phrases (e.g. paid_parental_leave stays).",
-  "general_compensation_and_insurance": ["medical, dental, vision, life and disability insurance", "retirement, 401(k), pension", "HSA and FSA", "stock purchase plans", "tuition and education assistance", "commuter benefits", "pet insurance", "generic paid time off, vacation and holidays"],
-  "financial_family_formation": ["fertility", "IVF / in vitro", "egg freezing", "surrogacy", "adoption reimbursement or assistance (adoption leave stays)"],
-  "covid_operations": ["social distancing", "touchless", "contactless", "plexiglass", "screening", "protective equipment", "return-to-office logistics"],
-  "li_et_al_rules": ["named entities", "industry-specific words", "overly general words"]
+  "_note": "Pre-specified removal rule, approved 5 Dec 2026 (amended the same day: short-term disability and paid sick leave kept; compound-token and equal-opportunity lines added) before the dictionary expansion. Applied during curation; every removal is logged with its category. Matching is on the curated word or phrase, not on substrings of care phrases (e.g. paid_parental_leave stays).",
+  "general_compensation_and_insurance": [
+    "medical, dental, vision and life insurance",
+    "long-term disability insurance",
+    "retirement, 401(k), pension",
+    "HSA and FSA",
+    "stock purchase plans",
+    "tuition and education assistance",
+    "commuter benefits",
+    "pet insurance",
+    "generic paid time off, vacation and holidays"
+  ],
+  "financial_family_formation": [
+    "fertility",
+    "IVF / in vitro",
+    "egg freezing",
+    "surrogacy",
+    "adoption reimbursement or assistance (adoption leave stays)"
+  ],
+  "covid_operations": [
+    "social distancing",
+    "touchless",
+    "contactless",
+    "plexiglass",
+    "screening",
+    "protective equipment",
+    "return-to-office logistics"
+  ],
+  "li_et_al_rules": [
+    "named entities",
+    "industry-specific words",
+    "overly general words"
+  ],
+  "equal_opportunity_boilerplate": [
+    "terms from anti-discrimination lists: pregnancy, marital status, familial status and similar, when they enter through equal-opportunity statements"
+  ],
+  "compound_tokens": "A compound token produced by the phrase step counts as care if it contains a care term, whatever generic terms are attached; only compounds made entirely of generic terms are removed.",
+  "not_removed": [
+    "short-term disability (pays the worker during recovery, often after childbirth; disclosed in 1.8% of filings, which mention parental leave 47% of the time vs 15%)",
+    "paid sick leave (paid time to recover or care for a sick family member)"
+  ]
 }
