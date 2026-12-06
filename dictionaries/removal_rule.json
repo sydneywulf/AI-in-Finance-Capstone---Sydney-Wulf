@@ -1,0 +1,56 @@
+{
+ "protected_core_terms": [
+  "artificial_intelligence",
+  "machine_learn",
+  "deep_learn",
+  "neural",
+  "generative",
+  "genai",
+  "gen_ai",
+  "llm",
+  "language_model",
+  "computer_vision",
+  "natural_language",
+  "chatbot",
+  "agentic",
+  "cloud",
+  "software",
+  "saas",
+  "analytic",
+  "digital",
+  "data_science"
+ ],
+ "protected_components": [
+  "agentic",
+  "ai",
+  "analytic",
+  "analytics",
+  "chatbot",
+  "cloud",
+  "digital",
+  "genai",
+  "generative",
+  "llm",
+  "llms",
+  "ml",
+  "neural",
+  "saas",
+  "software"
+ ],
+ "rules": {
+  "generic business vocabulary": [
+   "^(solution|platform|technology|technologies|capability|innovation|innovative|tool|advanced|leading|leverage|enable|enhance|accelerate|transform|transformation|insight|efficiency|efficient|scalable|scale|optimize|optimization|strategy|strategic|initiative|offering|portfolio|customer|client|product|service|system|value|growth|opportunity|integrate|integration|seamless|robust|cutting_edge|state_of_the_art|next_generation|best_in_class|world_class)$"
+  ],
+  "numbers, dates and fragments": [
+   "^\\d",
+   "^[a-z]{1,2}$",
+   "^(january|february|march|april|may|june|july|august|september|october|november|december)$"
+  ],
+  "covid operations": [
+   "covid",
+   "pandemic",
+   "vaccin",
+   "quarantin"
+  ]
+ }
+}

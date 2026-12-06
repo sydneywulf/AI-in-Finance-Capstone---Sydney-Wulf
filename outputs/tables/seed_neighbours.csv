@@ -1,0 +1,28 @@
+dim,seed,count,neighbours
+ai,artificial_intelligence,1391,"ai, artificial_intelligence_ai, artificial_intelligence_machine_learning, generative_ai, ai_ml, ai_machine_learning, ai_enable, ai_driven, machine_learning_ai, agentic_ai, machine_learning_artificial_intelligence, agentic, machine_learn, computer_vision, machine_learning"
+ai,machine_learning,546,"machine_learn, ai_ml, learning_ml, natural_language, computer_vision, machine_learning_artificial_intelligence, ai_machine_learning, ai, deep_learning, artificial_intelligence_machine_learning, generative_ai, algorithm, analytic, artificial_intelligence_ai, machine_learning_ai"
+ai,deep_learning,125,"learning_ml, ai, ai_ml, neural_network, machine_learning, gpu_powere, ai_driven, artificial_intelligence_ai, agentic, generative_ai, machine_learning_artificial_intelligence, machine_learning_ml, training_inference, verint_da_vinci, computer_vision"
+ai,neural_network,82,"deep_learning, software_stack, machine_learn, deep_neural_network, ai_ml, computer_vision, inference, machine_learning, fsd, computational, natural_language, generative_ai_powered, ai_powered, ai, high_resolution"
+ai,generative_ai,476,"ai, artificial_intelligence_ai, artificial_intelligence, ai_driven, genai, agentic_ai, ai_machine_learning, ai_enable, ai_ml, agentic, gen_ai, ai_powered, artificial_intelligence_machine_learning, chatbot, generative_artificial_intelligence_ai"
+ai,large_language_model,0,not in vocabulary
+ai,natural_language_processing,0,not in vocabulary
+ai,computer_vision,112,"machine_learn, machine_learning, ai_driven, artificial_intelligence_ai, natural_language, agentic, ai_ml, artificial_intelligence, algorithm, ai, generative_ai, ai_enable, chatbot, artificial_intelligence_machine_learning, tool"
+ai,ai,5657,"artificial_intelligence, artificial_intelligence_ai, generative_ai, ai_enable, ai_ml, ai_driven, agentic, ai_machine_learning, agentic_ai, genai, cloud, ai_powered, artificial_intelligence_machine_learning, machine_learning_ai, technology"
+ai,predictive_analytic,347,"analytic, advanced_analytic, data_driven, data_analytic, insight, ai_machine_learning, predictive_modeling, datum_analytic, predictive, machine_learning, data_science, actionable_insight, machine_learning_artificial_intelligence, artificial_intelligence_machine_learning, data_driven_insight"
+ai,predictive_analytics,0,not in vocabulary
+ai,ai_power,0,not in vocabulary
+ai,ai_powered,414,"ai_driven, agentic, ai_enable, ai, ai_assistant, chatbot, ai_machine_learning, contextual, generative_ai_powered, generative_ai, virtual_assistant, workflow, conversational_ai, ai_machine_learn, conversational"
+ai,ai_enable,218,"ai, agentic, ai_driven, ai_machine_learning, ai_powered, generative_ai, artificial_intelligence_ai, artificial_intelligence, ai_ml, agentic_ai, automation, cloud_base, analytic, ai_native, virtual_assistant"
+ai,ai_enabled,0,not in vocabulary
+ai,llm,38,"llms, language_model_llms, laude, byo_llm, degree_cum, generative_ai, machine_learning, anthropic, ai, ai_ml, cuda, deep_learning, training_inference, lvms, learning_ml"
+digital,digital,29079,"online, platform, e_commerce, omnichannel, mobile, ecommerce, digital_commerce, cloud_base, ai_driven, technology, cloud, software, solution, app, virtual"
+digital,cloud,8137,"cloud_native, multi_cloud, cloud_base, software, cloud_computing, ai, hybrid_cloud, cloud_on_premise, private_cloud, hybrid_multi_cloud, kubernetes, enterprise, platform, azure, multicloud"
+digital,software,19829,"hardware_software, technology, cloud_base, solution, cloud, platform, software_hardware, hardware, system, automate, proprietary, digital, tool, capability, programmable"
+digital,data_analytic,552,"datum_analytic, analytic, predictive_analytic, data_driven, advanced_analytic, insight, tool, ai_enable, solution, data_driven_insight, ai_machine_learning, analytical_tool, technology, capability, artificial_intelligence"
+digital,data_analytics,197,"analytics, solutions, three_sub_brand_pinc, klarity, data_science, 3d_modeling, cloudvirga, tanzu, truiq, in_clinic_diagnostic, bswift, costigan, veradigm, predictive_algorithm, data"
+digital,digital_transformation,1115,"transformation, ai, transform, digitization, innovation, artificial_intelligence_ai, ai_driven, digitalization, digital, modernization, artificial_intelligence, cloud, accelerate, agentic_ai, innovate"
+digital,cloud_base,1772,"cloud_based, software, cloud, digital, cloud_native, platform, saas, ai_enable, software_as_a_service_saas, kubernetes, enterprise_class, scale_out, ai_driven, unified_communications, uem"
+digital,cloud_based,268,"cloud_base, cloud_native, hosted, cloud, software_as_a_service_saas, platform, cloud_native_application, saas_based, kubernetes, private_cloud, azure, cloud_computing, cloud_delivered, on_premise_cloud, saas"
+digital,saas,968,"software_as_a_service_saas, hosted, cloud_base, software_as_a_service, cloud, private_cloud, saas_based, vcf, software, cloud_based, managed_services, big_ip, cloud_hoste, hpe_greenlake, avaya_onecloud"
+digital,automation,5354,"intelligent, automate, technology, solution, capability, advanced, optimization, integration, workflow, ai_enable, ai_driven, automated, software, tool, end_to_end"
+digital,big_data,0,not in vocabulary

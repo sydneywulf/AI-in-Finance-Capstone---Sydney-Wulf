@@ -1,0 +1,7 @@
+sample,n,controls,diff_pp,p
+excluding producers,772,no controls,11.539328851891813,0.356402754967619
+excluding producers,772,industry,16.2185988645923,0.20571038792035712
+excluding producers,766,"industry, digital, beta, momentum, size",13.518177503273145,0.3017686655597307
+including producers,865,no controls,31.40592101177927,0.017693602988860926
+including producers,865,industry,37.67342335186284,0.006327299316798812
+including producers,859,"industry, digital, beta, momentum, size",22.929606030738366,0.0809087397449618

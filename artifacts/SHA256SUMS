@@ -1,0 +1,4 @@
+b7d1ee1fc0abb11431603beddfa2d41fee39588d4dc87218a22865357c114520  data/w2v/models/w2v.kv.vectors.npy
+51e2b85b727a7323eeed866c7940b897885d1ba5d4e36896e29185500cb4c5e6  data/w2v/models/w2v.kv
+13952347728208668d4612bb0ed9a27905aca6a8eba43b393f17f782a49f68fa  data/w2v/corpora/pass2.txt
+04f355d848f82cda8ece1b0ee21a068d92aaf9eb53fd0358260c3dba0ef6e307  data/w2v/parsed/sentence_ids.txt

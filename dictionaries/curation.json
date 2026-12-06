@@ -1,0 +1,61 @@
+{
+ "note": "Curation of the top N=50 candidates per dimension (6 Dec 2026). Proposals by the second rater, all accepted by the researcher. Words listed here are removed from that dimension; all other top-50 candidates are kept.",
+ "removed": {
+  "ai": {
+   "algorithm": "too broad: pricing, trading, routing and generic software algorithms; would dominate (945 uses, 138 firms)",
+   "high_performance_computing": "computing hardware, not AI as such",
+   "high_performance_computing_hpc": "computing hardware, not AI as such",
+   "augmented_reality": "a different technology",
+   "augmented": "fragment of augmented reality",
+   "advanced_analytic": "analytics without AI (digital-contrast concept)",
+   "predictive_analytic": "analytics; dropped as a seed for the same reason",
+   "digital_twin": "simulation/IoT, not AI",
+   "verint_da_vinci": "product name, one firm",
+   "adobe_sensei": "product name, one firm",
+   "sensor_fusion": "engineering term",
+   "domain_specific": "generic",
+   "computational": "generic",
+   "toolchain": "software development",
+   "contextual": "generic",
+   "scientific_computing": "computing, not AI",
+   "software_stack": "generic software (digital concept)"
+  },
+  "digital": {
+   "digital": "dropped as a seed: mostly e-commerce and media; would dominate (957 firms)",
+   "analytic": "ambiguous with analytical instruments and generic analysis",
+   "automation": "dropped as a seed: factory automation",
+   "workflow": "generic",
+   "end_to_end": "generic",
+   "enterprise": "generic",
+   "full_stack": "ambiguous",
+   "intelligent": "generic",
+   "intelligence": "generic (business/market intelligence)",
+   "data": "too broad (878 firms)",
+   "suite": "generic",
+   "enterprise_grade": "generic adjective",
+   "enterprise_class": "generic adjective",
+   "scale_out": "storage jargon, 8 firms",
+   "uem": "rare jargon, 3 firms",
+   "ai_native": "AI, not digital (counted for AI by the compound rule)",
+   "aiops": "AI, not digital",
+   "accelerated_computing": "AI hardware",
+   "big_ip": "product name",
+   "clearscape_analytics": "product name",
+   "apstra": "product name",
+   "azure": "product name",
+   "nginx": "product name",
+   "vsphere": "product name",
+   "vcf": "product name",
+   "prisma_cloud": "product name",
+   "citrix_workspace": "product name"
+  }
+ },
+ "kept_borderline": {
+  "conversational": "in Item 1 almost always conversational AI / virtual assistants",
+  "orchestration": "mostly IT/cloud orchestration",
+  "kubernetes": "open-source technology category, not one firm's product",
+  "inference": "AI model inference (agreed in labelling)",
+  "facial_recognition": "computer-vision application"
+ },
+ "context_rule": "standalone 'ai' not counted in sentences containing avian_influenza, influenza, hpai or bird_flu (9 sentences, egg producers)"
+}

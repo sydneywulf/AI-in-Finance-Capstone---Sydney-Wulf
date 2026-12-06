@@ -1,0 +1,7 @@
+,kappa,agreement,n
+"audit AI, original codes",0.7238307349665924,0.8709677419354839,124.0
+"audit C/V, human raters",0.7571884984025559,0.8947368421052632,38.0
+rule 1 vs reconciled audit codes,0.14563106796116498,0.6363636363636364,44.0
+"fresh sample, human raters",0.6907216494845361,0.85,40.0
+rule 2 vs researcher,0.19999999999999996,0.6,40.0
+rule 2 vs second rater,0.19999999999999996,0.6,40.0
