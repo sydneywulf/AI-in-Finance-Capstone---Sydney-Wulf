@@ -1,12 +1,12 @@
 # Decision log
 
-Every data and method choice in the project, grouped by stage, with a short reason. "Claude" is the AI assistant that acted as second rater and drafted code and text (see [genai_use.md](genai_use.md)). Every choice was made or approved by the author. Choices marked *pre-specified* were fixed in [analysis_plan.md](analysis_plan.md) before any outcome was examined.
+Every data and method choice in the project, grouped by stage, with a short reason. Every choice was made or approved by the author. Choices marked *pre-specified* were fixed in [analysis_plan.md](analysis_plan.md) before any outcome was examined.
 
 ## 1. Question and framing
 
 | Choice | Comment |
 | --- | --- |
-| Question: can an investor evaluate a firm's AI implementation from its 10-K? | Finance framing: a signal any investor can build from mandatory filings, tested against growth and returns ("talk vs substance"). |
+| Question: can an investor evaluate a firm's AI implementation from its 10-K? | Finance framing: a signal any investor can build from mandatory filings, tested against growth and returns. |
 | Two co-primary tests: next-year sales growth (panel) and post-ChatGPT return (FY2021 cross-section) | *Pre-specified.* Sales growth tests real effects; the return test tests whether the market rewarded AI talk. Reading them jointly separates talk from substance. |
 | Secondary: walk-forward forecast gain and a June long-short portfolio | *Pre-specified.* Tests whether the signal helps a real-time forecast and survives risk and costs. |
 
