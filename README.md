@@ -49,4 +49,4 @@ All public and free: SEC Financial Statement Data Sets (sample), EDGAR filings (
 
 ## Transparency
 
-The pre-analysis plan (`docs/analysis_plan.md`) was committed before any outcome was examined. Every design decision is listed with its date in `docs/decision_log.md`. Claude (Anthropic) was used for code, drafting and as the second rater in the human coding; see `docs/genai_use.md`.
+The pre-analysis plan (`docs/analysis_plan.md`) was committed before any outcome was examined. Every data and method choice is listed with a short reason in `docs/decision_log.md`. Claude (Anthropic) was used for code, drafting and as the second rater in the human coding; see `docs/genai_use.md`.
