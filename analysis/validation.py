@@ -50,7 +50,7 @@ def audit():
     both = a[(a.r_ai == "Y") & (a.c_ai == "Y")]
     kappas = {"audit AI, original codes": (cohen_kappa_score(coded.r_ai, coded.c_ai), (coded.r_ai == coded.c_ai).mean(), len(coded)),
               "audit C/V, human raters": (cohen_kappa_score(both.r_cv, both.c_cv), (both.r_cv == both.c_cv).mean(), len(both))}
-    a.to_csv("outputs/tables/audit_coded.csv", index=False)
+    a.to_csv("supporting_files/intermediate/audit_coded.csv", index=False)
     return shares, kappas, a
 
 

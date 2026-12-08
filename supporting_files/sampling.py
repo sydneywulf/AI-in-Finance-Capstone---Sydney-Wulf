@@ -15,7 +15,7 @@ BROAD = r"automat|intelligen|smart|algorithm|predictive|autonomous|robot|cogniti
 
 def labelling():
     from src.expansion import labelling_sample
-    kept = pd.read_parquet("data/processed/candidates_kept.parquet")
+    kept = pd.read_parquet("supporting_files/intermediate/candidates_kept.parquet")
     return labelling_sample(kept)
 
 
@@ -72,7 +72,7 @@ def audit():
 
 
 def specificity():
-    s = pd.read_parquet("data/processed/ai_sentences.parquet")
+    s = pd.read_parquet("supporting_files/intermediate/ai_sentences.parquet")
     used = set(pd.read_csv("human_coding/audit_sample.csv").sid.str.split("_").str[:2].str.join("_"))
     s = s[~s.doc.isin(used) & s.text.str.len().between(60, 700)].sample(frac=1, random_state=13).drop_duplicates("doc")
     v = pd.concat([s[s.concrete_rule2].head(20), s[~s.concrete_rule2].head(20)]).sample(frac=1, random_state=13).reset_index(drop=True)

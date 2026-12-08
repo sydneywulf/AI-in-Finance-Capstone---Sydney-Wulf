@@ -26,7 +26,7 @@ def seeds() -> dict:
 
 def final_dictionary() -> dict:
     n = json.load(open("dictionaries/N.json"))
-    k = pd.read_parquet("data/processed/candidates_kept.parquet")
+    k = pd.read_parquet("supporting_files/intermediate/candidates_kept.parquet")
     s, out = seeds(), {}
     for d in s:
         g = k[(k.dimension == d) & (k["rank"] <= n[d])]

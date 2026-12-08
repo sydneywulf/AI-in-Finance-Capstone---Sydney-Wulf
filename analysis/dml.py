@@ -1,4 +1,4 @@
-"""Outcome tests (Sections 2.4 and 3.2, Table 2, Figure 3), as frozen in docs/analysis_plan.md and run once.
+"""Outcome tests (Sections 2.4 and 3.2, Table 2, Figure 3), as pre-specified and run once.
 Co-primary (Holm, 2 tests): panel DML of AI score on sales growth t->t+1; cross-section DML of FY2021 AI score on
 cumulative return Dec 2022-Nov 2026. Secondary: revenue/employee growth, employment growth, next-year ROA,
 change in log Q FY2022->FY2025; year-by-year and pre/post-ChatGPT panel slopes from the pooled residuals."""
@@ -62,7 +62,7 @@ def run():
     by = pd.concat([yr.assign(kind="year"), pp.assign(kind="period"),
                pd.DataFrame([dict(group="post - pre", theta=d_, se=se_d, p=2 * (1 - norm.cdf(abs(d_ / se_d))), kind="difference")])]
               ); by.to_csv("outputs/tables/dml_by_year.csv", index=False)
-    s1[["cik", "fy_", "rY", "rD"]].to_parquet("data/processed/panel_residuals.parquet")
+    s1[["cik", "fy_", "rY", "rD"]].to_parquet("supporting_files/intermediate/panel_residuals.parquet")
     return t, by
 
 

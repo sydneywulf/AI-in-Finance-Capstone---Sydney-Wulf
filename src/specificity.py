@@ -95,7 +95,7 @@ def run(n_proc: int = 2) -> pd.DataFrame:
         parts = p.map(_work, [(ids, docs[k::n_proc]) for k in range(n_proc)])
     s = pd.DataFrame([r for part in parts for r in part])
     s["concrete_rule2"] = s.text.map(concrete_rule2)
-    s.to_parquet("data/processed/ai_sentences.parquet")
+    s.to_parquet("supporting_files/intermediate/ai_sentences.parquet")
     return s
 
 

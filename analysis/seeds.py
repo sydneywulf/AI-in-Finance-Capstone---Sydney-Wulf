@@ -30,7 +30,7 @@ def prevalence():
         rows.append(pd.DataFrame({"fy": t.fy, "term": k, "hit": t.item1_text.str.contains(pat, flags=flags, regex=True)}))
     d = pd.concat(rows)
     out = (d.groupby(["term", "fy"]).hit.mean().unstack() * 100).round(1)
-    out.to_csv("outputs/tables/seed_prevalence.csv")
+    out.to_csv("supporting_files/intermediate/seed_prevalence.csv")
     return out
 
 
@@ -43,7 +43,7 @@ def neighbours():
                 rows.append(dict(dim=dim, seed=w, count=0, neighbours="not in vocabulary")); continue
             rows.append(dict(dim=dim, seed=w, count=m.get_vecattr(w, "count"),
                              neighbours=", ".join(x for x, _ in m.most_similar(w, topn=15))))
-    d = pd.DataFrame(rows); d.to_csv("outputs/tables/seed_neighbours.csv", index=False)
+    d = pd.DataFrame(rows); d.to_csv("supporting_files/intermediate/seed_neighbours.csv", index=False)
     return d
 
 

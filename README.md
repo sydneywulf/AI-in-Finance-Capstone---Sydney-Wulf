@@ -18,7 +18,7 @@ By default it starts from the processed public data in this repository and the t
 
 | Manuscript | Notebook section | Code |
 | --- | --- | --- |
-| Sample, Annex A | 2. Data | `src/data_pull.py`, `src/sec_data.py`, `src/panel.py`, `analysis/build_data.py` |
+| Sample, Annex A | 2. Data | `src/data_pull.py`, `src/panel.py`, `analysis/build_data.py` |
 | Figure 1, Section 2.2, Annex C | 3. Measure | `src/parse.py`, `src/embed.py`, `analysis/seeds.py`, `src/expansion.py`, `src/dictionary.py` |
 | Table 1, Section 3.1 | 4. Validation | `analysis/validation.py`, `src/specificity.py` |
 | Minimum detectable effects (Table 2) | 5. Power | `analysis/power.py` |
@@ -39,8 +39,9 @@ artifacts/                   trained word2vec model (two parts) and parsed corpu
 dictionaries/                seeds, removal rule, curation decisions, final dictionaries
 human_coding/                blind samples and both raters' original codes (labelling, audit, specificity)
 outputs/                     tables and figures as reported
-docs/                        pre-analysis plan, decision log, use of generative AI
+docs/                        decision log, use of generative AI
 manuscript/                  manuscript text
+supporting_files/            not needed to review the results: SEC download helper, sampling code, intermediate files
 ```
 
 ## Data sources
@@ -49,4 +50,4 @@ All public and free: SEC Financial Statement Data Sets (sample), EDGAR filings (
 
 ## Transparency
 
-The pre-analysis plan (`docs/analysis_plan.md`) was committed before any outcome was examined. Every data and method choice is listed with a short reason in `docs/decision_log.md`. Claude (Anthropic) was used for code, drafting and as the second rater in the human coding; see `docs/genai_use.md`.
+All tests and expected signs were fixed before any outcome was examined. Every data and method choice is listed with a short reason in `docs/decision_log.md`. Claude (Anthropic) was used for code, drafting and as the second rater in the human coding; see `docs/genai_use.md`.

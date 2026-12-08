@@ -87,10 +87,10 @@ def run():
     json.dump({"protected_core_terms": CORE, "protected_components": sorted(CORE_COMPONENTS), "rules": RULES},
               open("dictionaries/removal_rule.json", "w"), indent=1)
     df = ranked_candidates(load_vectors(), seeds, n=500)
-    df.to_parquet("data/processed/candidates_raw.parquet")
+    df.to_parquet("supporting_files/intermediate/candidates_raw.parquet")
     kept = df[~df.assigned_elsewhere & df.auto_rule.isna()].copy()
     kept["rank"] = kept.groupby("dimension").cumcount() + 1
-    kept.to_parquet("data/processed/candidates_kept.parquet")
+    kept.to_parquet("supporting_files/intermediate/candidates_kept.parquet")
     return df, kept
 
 

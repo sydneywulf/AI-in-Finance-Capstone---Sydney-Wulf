@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
-from .sec_data import SecClient, build_universe, company_facts, get_submissions, process_filing, tenk_filings
+from supporting_files.sec_data import SecClient, build_universe, company_facts, get_submissions, process_filing, tenk_filings
 
 D = "data/processed"
 FY_MIN, FY_MAX, BATCH, WORKERS = 2020, 2025, 500, 6

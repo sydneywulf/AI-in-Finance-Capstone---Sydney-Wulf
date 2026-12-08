@@ -1,6 +1,6 @@
 # Decision log
 
-Every data and method choice in the project, grouped by stage, with a short reason. Every choice was made or approved by the author. Choices marked *pre-specified* were fixed in [analysis_plan.md](analysis_plan.md) before any outcome was examined.
+Every data and method choice in the project, grouped by stage, with a short reason. Every choice was made or approved by the author. Choices marked *pre-specified* were fixed before any outcome was examined.
 
 ## 1. Question and framing
 

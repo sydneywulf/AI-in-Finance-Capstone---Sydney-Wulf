@@ -29,7 +29,7 @@ def run():
                 preds.append(pd.DataFrame({"cik": s.loc[te, "cik"], "fy": T, "model": name, "with_ai": wa,
                                            "y": s.loc[te, "y"], "yhat": yhat, "train_mean": s.loc[tr, "y"].mean()}))
     P = pd.concat(preds, ignore_index=True)
-    P.to_parquet("outputs/tables/walkforward_predictions.parquet")
+    P.to_parquet("supporting_files/intermediate/walkforward_predictions.parquet")
     T = r2_table(P).rename(columns={"r2_without": "r2_without_ai", "r2_with": "r2_with_ai"})
     T.round(5).to_csv("outputs/tables/walkforward_r2.csv", index=False)
     return T, P
