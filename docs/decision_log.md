@@ -22,7 +22,7 @@ Every data and method choice in the project, grouped by stage, with a short reas
 | Exclude AI producers (SIC 357, 367, 737) from outcome tests; add back as robustness | For producers AI demand is revenue, which would mix selling AI with using AI. They are 118 of 1,383 firms in fiscal 2021 but half of all AI mentions. Decided by the author. |
 | Headcount cleaned with a revenue-per-employee rule | Removes XBRL scaling errors in employee counts. |
 | Survivorship: firms acquired or delisted before the price download are largely missing | Not fixable with free price data; affects the return test only (sales come from filings). Reported as a limitation. |
-| Final samples: panel 992 firms, 4,423 firm-years with next-year sales; return cross-section 772 firms | Result of the exclusions above and data availability (Annex A). |
+| Final samples: panel 992 firms and 4,635 firm-years, of which 4,423 (958 firms) have next-year sales; return cross-section 772 firms | Result of the exclusions above and data availability (Annex A). |
 
 ## 3. Measure: replication of Li et al. (2021)
 

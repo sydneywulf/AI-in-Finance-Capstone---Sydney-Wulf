@@ -1,4 +1,4 @@
-# Talk or Substance? Measuring Disclosed AI Exposure with Machine Learning
+# Talk or Substance? Applying Machine Learning to Test the Informative Power of 10-K AI Disclosure in Equity Analysis
 
 **Sydney Wulf · AI for Finance capstone (Type B replication)**
 
