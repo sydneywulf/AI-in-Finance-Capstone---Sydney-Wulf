@@ -1,20 +1,20 @@
-# Talk or Substance? Applying Machine Learning to Test the Informative Power of 10k AI Disclosure in Equity Analysis
+# Talk or Substance? Applying Machine Learning to Test the Informative Power of 10-K AI Disclosure in Equity Analysis
 
 |  |  |
 | --- | --- |
 | Student | Sydney Wulf |
 | Project type | Type B: replication of Li, Mai, Shen, and Yan (2021), *Measuring Corporate Culture Using Machine Learning*, in a new context |
 | Course and class | AI for Finance, MiF AG-1 |
-| Word count | 3,067 (Sections 1–4, including headings and footnotes; abstract 240) |
+| Word count | 2,992 (Sections 1–4, including headings and footnotes; abstract 233) |
 | Code | github.com/sydneywulf/AI-in-Finance-Capstone---Sydney-Wulf (notebook: capstone_ai_exposure.ipynb, Open in Colab button in the README) |
 
 ## Abstract
 
-A leading question in today's artificial intelligence debate is the extent to which AI integration will impact financial performance across firms. Ordinary investors rely on public disclosure to judge which firms will benefit. This study asks whether the AI exposure disclosed in the business description (Item 1) of the 10-K contains information indicative of future sales growth and stock returns. It replicates the word-embedding method of Li, Mai, Shen, and Yan (2021) in a new context: Trained on 7,899 business descriptions of the 1,500 largest U.S. filers in fiscal years 2020-2025, a word2vec model expands seven AI seed terms into a 40-word dictionary, with a 29-word digital-technology dictionary as a contrast. A blind dual audit confirms that 80-92% of matched sentences describe the firm's own AI activity. Double machine learning with cross-fitted gradient boosting estimates the incremental information that the AI score contributes to the investor. One standard deviation of disclosed AI exposure changes next-year sales growth by −0.29 percentage points (95% interval −0.78 to +0.20; Holm-adjusted p = 0.50) and the cumulative return from December 2022 to November 2026 by +1.8 points (−6.7 to +10.3; p = 0.68). Walk-forward forecasts, long-short portfolios, and eleven robustness checks confirm the absence of a reliable signal. Disclosed AI language identifies which firms talk about AI, not which firms grow from it; a raw AI premium appears only among chip, hardware, and software companies. Rules separating concrete from vague AI statements failed validation.
+Today's investors have the task of judging which firms will benefit from artificial intelligence, and those without proprietary data can rely only on what firms disclose. This study asks whether the AI exposure disclosed in the business description (Item 1) of the 10-K contains information indicative of future sales growth and stock returns. It replicates the word-embedding method of Li, Mai, Shen, and Yan (2021) in a new context: Trained on 7,899 business descriptions of the 1,500 largest U.S. filers in fiscal years 2020-2025, a word2vec model expands seven AI seed terms into a 40-word dictionary, with a 29-word digital-technology dictionary as a contrast. A blind dual audit confirms that 80-92% of matched sentences describe the firm's own AI activity. Double machine learning with cross-fitted gradient boosting estimates the incremental information that the AI score contributes to the investor. One standard deviation of disclosed AI exposure changes next-year sales growth by −0.29 percentage points (95% interval −0.78 to +0.20; Holm-adjusted p = 0.50) and the cumulative return from December 2022 to November 2026 by +1.8 points (−6.7 to +10.3; p = 0.68). Walk-forward forecasts, long-short portfolios, and seven robustness variations confirm the absence of a reliable signal. Disclosed AI language identifies which firms talk about AI, not which firms grow from it; a raw AI premium appears only among chip, hardware, and software companies. Rules separating concrete from vague AI statements failed validation.
 
 ## 1. Introduction and Business Problem
 
-Between 2023 and 2025, artificial intelligence became the dominant theme in equity markets. Amid growing reservations around AI spending and executives' promises of AI-fuelled productivity gains, the share of large U.S. firms that mention AI in their business description more than doubled in four years (Section 3.1). For an analyst, the practical question is how to evaluate a firm's AI implementation and whether it should change expectations of growth and value. Without access to data on AI hiring, patents, or software installations, ordinary investors have to infer AI implementation from what firms disclose. Regulators have made the risk of this inference explicit by pursuing "AI-washing", the overstatement of AI use to investors, and have fined two investment advisers for it (SEC, 2024).
+The share of large U.S. firms that mention AI in their business description more than doubled since the release of ChatGPT in November 2022 (Section 3.1). For an analyst, the practical question is how to evaluate a firm's AI implementation and whether it should change expectations of growth and value. Without access to data on AI hiring, patents, or software installations, ordinary investors have to infer AI implementation from what firms disclose. Regulators have made the risk of this inference explicit by pursuing "AI-washing", the overstatement of AI use to investors, and have fined two investment advisers for it (SEC, 2024).
 
 The annual 10-K filing requires every U.S. listed firm to describe its business under legal liability, on a known date. Its Item 1 sets out products, technologies, and strategy, making it the natural source for an investor and a fair test of what could have been known at the time.
 
@@ -28,23 +28,23 @@ The study replicates the word-embedding method of Li et al. (2021), who trained 
 
 ### 2.1 Sample and data sources
 
-The sample is a fixed cohort: the 1,500 largest 10-K filers by fiscal 2019 revenue in the SEC Financial Statement Data Sets, excluding blank-check companies. Sample selection therefore uses no future information. Item 1 is extracted from all 7,899 10-K filings of 1,437 cohort firms for fiscal years 2020 to 2025 (63 million words in total). Financial data come from XBRL filings on SEC EDGAR, monthly prices from Yahoo Finance, and factor returns from Kenneth French's data library. All data are public. Annex A documents the extraction and sample attrition.
+The sample is a fixed cohort: the 1,500 largest 10-K filers by fiscal 2019 revenue in the SEC Financial Statement Data Sets, excluding blank-check companies. Sample selection therefore uses no future information. Item 1 is extracted from all 7,899 10-K filings of 1,437 cohort firms for fiscal years 2020 to 2025. Financial data come from XBRL filings on SEC EDGAR, monthly prices from Yahoo Finance, and factor returns from Kenneth French's data library. All data are public. Annex A documents the extraction and sample attrition.
 
-The outcome tests exclude financial firms and utilities, whose sales and leverage have a different meaning, along with AI producers¹, for whom AI demand is revenue, which would distort the effect. These producers are 118 of 1,383 firms in fiscal 2021 but account for half of all AI mentions. 72% of the firms that mention AI remain. The panel contains 992 firms and 4,423 firm-years with next-year sales; the return cross-section contains the 772 firms with prices in December 2022.
+The outcome tests exclude financial firms and utilities, whose sales and leverage have a different meaning, along with AI producers¹, for whom AI demand is revenue, which would distort the effect. These producers are 118 of 1,383 firms in fiscal 2021 but account for half of all AI mentions. 72% of the firms that mention AI remain. The panel contains 992 firms and 4,635 firm-years, 4,423 of them with next-year sales; the return cross-section contains the 772 firms with prices in December 2022.
 
 ### 2.2 Measuring AI exposure: replication of Li et al. (2021)
 
-Figure 1 summarises the measurement pipeline. Each Item 1 section is split into sentences and lemmatised with spaCy. Frequent multi-word expressions such as "machine learning" and "generative AI" are joined into single tokens in two passes of phrase detection, and a word2vec model² is trained on the 2.3 million resulting sentences. Word2vec represents each word by its contexts, so words used in similar contexts receive similar vectors.
+Figure 1 summarises the measurement pipeline. Each Item 1 section is split into sentences and lemmatised with spaCy. Frequent multi-word expressions such as "machine learning" and "generative AI" are joined into single tokens in two passes of phrase detection, and a word2vec model (settings in Annex B) is trained on the 2.3 million resulting sentences. Word2vec, a shallow neural network trained without labels, represents each word by its contexts, so words used in similar contexts receive similar vectors.
 
 ![Figure 1](../outputs/figures/fig1_pipeline.png)
 
 *Figure 1. Measurement pipeline.* The AI and digital dictionaries are built from the 10-K Item 1 corpus in four steps that follow Li et al. (2021), followed by scoring and a blind human audit.
 
-Seeds were chosen with the two criteria of Li et al.: a seed must appear in the corpus vocabulary, and its nearest neighbours in the trained model must refer unambiguously to the same concept. The AI dimension uses seven seeds. The contrast dimension, generic digital technology, uses six seeds³ and tests whether AI language adds information beyond technology intensity. Because each candidate word is assigned to the closer dimension, it also keeps general IT vocabulary out of the AI dictionary. The word "digital" itself was rejected as a seed because its neighbours (online, e-commerce, omnichannel) mostly refer to online sales rather than IT capability.
+Seeds were chosen with the two criteria of Li et al.: a seed must appear in the corpus vocabulary, and its nearest neighbours in the trained model must refer unambiguously to the same concept. The AI dimension uses seven seeds. The contrast dimension, generic digital technology, uses six seeds and tests whether AI language adds information beyond technology intensity. Because each candidate word is assigned to the closer dimension, it also keeps general IT vocabulary out of the AI dictionary.
 
-The model ranks the 500 words closest to each dimension's seed vector. A pre-specified removal rule drops generic business words, numbers, and pandemic vocabulary. To set the dictionary size N, twelve words were drawn at random from each rank band (1-50, 51-100, 101-200, 201-500) and manually labelled by two blind raters. N is the last band in which at least half of the words belong to the concept. Rater agreement was substantial for AI words (Cohen's kappa 0.78) and moderate for digital (0.56), resulting in N = 50 for both dimensions. The top 50 words were adjusted to remove product names, other technologies, and overly broad words such as "algorithm", which appears mostly in a pricing or trading context. The final dictionaries contain 40 AI and 29 digital words (Annex C).
+The model ranks the 500 words closest to each dimension's seed vector. A pre-specified removal rule drops generic business words, numbers, and pandemic vocabulary. To set the dictionary size N, twelve words were drawn at random from each rank band (1-50, 51-100, 101-200, 201-500) and manually labelled by two blind raters. N is the last band in which at least half of the words belong to the concept. This gives N = 50 for both dimensions (rater agreement in Table 1). The top 50 words were adjusted to remove product names, other technologies, and overly broad words such as "algorithm", which appears mostly in a pricing or trading context. The final dictionaries contain 40 AI and 29 digital words (Annex C).
 
-Each filing is scored as the tf-idf weighted count of dictionary words per 1,000 words of Item 1; tf-idf down-weights words that appear in most filings. Departing from Li et al., a compound token that contains a seed (for example "ai_driven") also counts, which adds 12% of mentions; exact matching is a robustness check. Scores are winsorised at 1% and 99% and standardised within each fiscal year⁴. Annex B lists all departures from the original settings.
+Each filing is scored as the tf-idf weighted count of dictionary words per 1,000 words of Item 1; tf-idf down-weights words that appear in most filings. Departing from Li et al., a compound token that contains a seed (for example "ai_driven") also counts, which adds 12% of mentions; exact matching is a robustness check. Scores are winsorised at 1% and 99% and standardised within each fiscal year². Annex B lists all departures from the original settings.
 
 ### 2.3 Validation of the measure
 
@@ -53,24 +53,22 @@ Adapting the structured human audit of Sautner, van Lent, Vilkov, and Zhang (202
 - *Seed-matched* (25): precision of the seed words.
 - *Model-added only* (25): precision of the machine-learning expansion.
 - *Digital but not AI* (25): separation of the two dimensions.
-- *Zero AI score* (50)⁵: recall, using sentences with broad keywords such as "automated" or "intelligent".
+- *Zero AI score* (50)³: recall, using sentences with broad keywords such as "automated" or "intelligent".
 
 The author coded each sentence, blind to its group and score, for whether it states that the firm develops, uses, or sells AI. Claude (Anthropic) coded the same sentences independently as a second rater.
 
-The audit also tested a specificity score designed to separate concrete AI statements, which state what the AI does, from vague claims of adoption or leadership. Human coders applied this distinction consistently, but two pre-coded rules did not, and the specificity score was therefore not used in the outcome tests (Section 3.1).
-
 ### 2.4 Empirical design
 
-**Co-primary tests.** Two tests were fixed in advance:
+**Co-primary tests****.** Two tests were fixed in advance:
 
 - *Sales growth.* The panel test regresses sales growth from year t to t+1 on the fiscal-year-t AI score for fiscal years 2020–2024, controlling for size, profitability, valuation, growth, digital intensity, industry, and year.
 - *Stock returns.* The return test is a cross-section: the fiscal-2021 AI score explains the cumulative return from December 2022 to November 2026, with size, valuation, momentum, market beta, and industry among the controls (full lists in Annex D).
 
 The two co-primary p-values are adjusted for multiple testing with the Holm method. To test whether AI talk lost or gained information after 2021, the panel coefficient is also computed for each disclosure year from the pooled residuals. Secondary outcomes are growth in sales per employee, employment growth, next-year return on assets, and the change in log Q from fiscal 2022 to 2025.
 
-**Estimation.** Both tests estimate a partially linear model, y = θ·AI + g(X) + ε, in which θ is the incremental effect of the standardised AI score and g(X) is an unknown function of the controls (size, profitability, digital score, etc.). Ordinary least squares would restrict g to be linear. Double machine learning, extending the tree ensembles from the course to the estimation of a single coefficient, lets g be learned flexibly while keeping θ interpretable (Chernozhukov et al., 2018). Two gradient boosting models separately predict the outcome and the AI score from the controls. θ is the slope of the outcome residual on the AI-score residual (AI talk beyond what a firm like this would normally say). To keep overfitting from biasing θ, each prediction is made out of sample in five folds that keep all years of a firm together. Standard errors are clustered by firm⁶.
+**Estimation.** Both tests estimate a partially linear model, y = θ·AI + g(X) + ε, in which θ is the incremental effect of the standardised AI score and g(X) is an unknown function of the controls (size, profitability, digital score, etc.). Ordinary least squares would restrict g to be linear. Double machine learning, extending the tree ensembles from the course to the estimation of a single coefficient, lets g be learned flexibly while keeping θ interpretable (Chernozhukov et al., 2018). Two gradient boosting models separately predict the outcome and the AI score from the controls. θ is the slope of the outcome residual on the AI-score residual (AI talk beyond what a firm like this would normally say). To keep overfitting from biasing θ, each prediction is made out of sample in five folds that keep all years of a firm together. Standard errors are clustered by firm⁴. For each test, H0: θ = 0 (disclosed AI exposure adds no information) is tested against H1: θ ≠ 0, with a positive sign expected.
 
-**Out-of-sampleprediction.** Following the recursive design of Gu, Kelly, and Xiu (2020): OLS, elastic net, random forest, and gradient boosting predict next-year sales growth, demeaned within each year, with and without the AI score. Models are trained on all years before the test year and evaluated on fiscal 2022, 2023, and 2024. Inputs are ranked between −1 and 1 within year, hyperparameters are tuned by grouped cross-validation within the training window, and the gain from AI is the change in out-of-sample R², bootstrapped over firms.
+**Out-of-sample** **prediction.** Following the recursive design of Gu, Kelly, and Xiu (2020): OLS, elastic net, random forest, and gradient boosting predict next-year sales growth, demeaned within each year, with and without the AI score. Models are trained on all years before the test year and evaluated on fiscal 2022, 2023, and 2024. Inputs are ranked between −1 and 1 within year, hyperparameters are tuned by grouped cross-validation within the training window, and the gain from AI is the change in out-of-sample R², bootstrapped over firms.
 
 **Portfolio test.** Each June, firms are sorted into quintiles on the AI score minus its industry average, using the previous fiscal year's 10-K, and held for twelve months. The long-short return is evaluated by Sharpe ratio, maximum drawdown, turnover, 25 basis point trading costs, and its alpha against the Fama-French five factors and momentum (Newey-West errors).
 
@@ -78,12 +76,13 @@ The two co-primary p-values are adjusted for multiple testing with the Holm meth
 
 - *Look-ahead bias:* a score built from text that was not yet public would credit the investor with information they did not have. Here: every fiscal-2021 10-K was filed by 1 August 2022, months before the return window opens in December 2022, and portfolios are formed in June, after the previous year's 10-Ks are public.
 - *Leakage:* a firm's years are highly correlated, so a model trained on one year of a firm and tested on another overstates its accuracy. Here: folds keep all years of a firm together, and walk-forward models never see the test year.
-- *Non-stationarity:* AI vocabulary and growth rates shift from year to year, so a relationship learned in one year may not hold in the next. Here: scores are standardised and the prediction target demeaned within year, because the sample spans the pandemic rebound and the AI boom.
+- *Non-stationarity:* AI vocabulary and growth rates shift from year to year, so a relationship learned in one year may not hold in the next. Here: scores are standardised and the prediction target demeaned within year.
+- *Missing data:* firms report some items irregularly, and dropping every incomplete firm-year would shrink the sample. Here: missing R&D is set to zero with an indicator, other missing controls are handled natively by gradient boosting, walk-forward inputs receive a neutral rank with missing-value indicators, and only firm-years without the outcome or the AI score are dropped.
 - *Confounding by technology:* AI talk is concentrated in technology-intensive firms, whose growth and returns differ for other reasons. Here: producers are excluded, and the digital score and industry are controlled for.
 - *Power:* noisy firm-level outcomes over a short sample can produce a null result that says nothing. Here, the minimum detectable effect, the smallest true effect a test finds with 80% probability at 5% significance, was computed from residual variances before any outcome was examined: 0.69 points of sales growth and 14 points of cumulative return per standard deviation (Table 2).
 - *Survivorship:* acquired or delisted firms are largely missing from the price data, which affects the return test but not the sales panel.
 
-The analysis plan, including all tests and expected signs, was committed to the repository before any outcome was examined.
+All tests and expected signs were fixed before any outcome was examined.
 
 ## 3. Empirical Results
 
@@ -112,13 +111,13 @@ AI disclosure rose steeply after ChatGPT while digital disclosure stayed flat (F
 
 *Notes:* Sentences were drawn before coding and shown without their group. Shares use the reconciled codes; kappa uses both raters' original codes. The zero-score column excludes 11 sentences selected only by the keyword "learning", which referred to employee training. With 0 of 39 sentences missed, the 95% upper bound on the miss rate is about 8%.
 
-The audit supports the measure (Table 1). Eighty percent of seed-matched sentences and 92% of sentences matched only through model-added words describe the firm's own AI activity, so the machine-learning expansion adds relevant mentions rather than noise. Only 4% of digital-only sentences concern AI, and none of 39 sentences from zero-score filings did, which bounds the miss rate at about 8% with 95% confidence. Most false positives mention AI as regulation or as a source of demand, such as a utility citing data-centre growth.
+The audit supports the measure (Table 1). Eighty percent of seed-matched sentences and 92% of sentences matched only through model-added words describe the firm's own AI activity. Against the naive benchmark of the seed list alone, the expansion adds mentions at higher precision, and a seed-only score gives the same outcome results (Annex E). Only 4% of digital-only sentences concern AI, and none of 39 sentences from zero-score filings did. Most false positives mention AI as regulation or as a source of demand, such as a utility citing data-centre growth.
 
-The specificity score did not pass validation. A preliminary rule deemed a sentence concrete if it contained a number, a product name, or a use verb. After redefining concreteness as a stated task, a second rule required an AI term to be linked to a task verb. Both were fixed in advance and, when tested, agreed with the auditing coders barely above chance (kappa 0.15 and 0.20), vs. substantial agreement between the coders (0.76 and 0.69). The rules mistook risk and regulation sentences containing task verbs for deployments. Word patterns measure which topic a firm discusses, not how credibly.
+A pre-specified specificity score, meant to separate concrete AI statements (which state what the AI does) from vague claims, did not pass validation and was not used in the outcome tests. A preliminary rule deemed a sentence concrete if it contained a number, a product name, or a use verb. After redefining concreteness as a stated task, a second rule required an AI term to be linked to a task verb. Both were fixed in advance and agreed with the human coders barely above chance, while the coders agreed well with each other (Table 1). The rules mistook risk and regulation sentences containing task verbs for deployments. Word patterns measure which topic a firm discusses, not how credibly.
 
 ### 3.2 AI disclosure, sales growth, and returns
 
-**Table 2. AI exposure, growth,and returns: double machine learning**
+**Table 2. AI exposure, growth****,** **and returns: double machine learning**
 
 | Outcome | θ | (SE) | p | Holm p | MDE | N |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -137,7 +136,7 @@ The specificity score did not pass validation. A preliminary rule deemed a sente
 
 *Notes:* θ is the effect of a one-standard-deviation increase in the AI score, estimated with cross-fitted gradient boosting (five folds grouped by firm); standard errors clustered by firm. Panel tests: fiscal years 2020-2024, non-financial firms excluding AI producers. Return and Q tests: fiscal-2021 AI score. MDE is the minimum detectable effect at 5% significance and 80% power, computed before outcomes were examined. Panel C uses the residuals of the pooled model.
 
-Neither co-primary test finds an effect (Table 2). One standard deviation of AI exposure changes next-year sales growth by −0.29 percentage points (standard error 0.25, Holm-adjusted p = 0.50). The test is well powered, and the 95% interval excludes any increase larger than 0.20 points, about one third of the detectable effect. Firms that talk more about AI did not grow faster than comparable firms with the same industry and digital intensity. Sales per employee, employment, profitability, and the change in Q show no effect either, so an offsetting labor-substitution channel is unlikely.
+Neither co-primary test finds an effect (Table 2). One standard deviation of AI exposure changes next-year sales growth by −0.29 percentage points (standard error 0.25, Holm-adjusted p = 0.50). The test is well powered, and the 95% interval excludes any increase larger than 0.20 points, about one third of the detectable effect. Sales per employee, employment, profitability, and the change in Q show no effect either, so an offsetting labor-substitution channel is unlikely.
 
 Firms that disclosed more AI before ChatGPT did not earn higher returns after it. The cumulative return effect is +1.8 points per standard deviation (standard error 4.3, Holm p = 0.68). This test is less precise, because four-year returns are noisy and each firm contributes one observation. With a 95% confidence interval from −6.7 to +10.3 points, the result can exclude an AI premium above 10 points over four years, but not a small one.
 
@@ -160,9 +159,9 @@ The year-by-year estimates (Figure 3) move from slightly negative for disclosure
 
 *Notes:* Out-of-sample R² over test years FY2022-2024 (2,565 firm-years), relative to the training-sample mean. The target is sales growth demeaned within year. The bootstrap p is the share of 1,000 firm-level resamples in which AI does not lower the squared error.
 
-Out-of-sample R² is negative for every model (Table 3), worst in fiscal 2022, when training covers only the pandemic years, whose rebound patterns did not persist. Adding the AI score lowers accuracy for OLS and elastic net. It raises R² by 3.5 points for random forest and 7.8 for gradient boosting, but the gain comes almost entirely from fiscal 2023 and disappears in 2024, showing a one-year pattern, not a stable relationship.
+Out-of-sample R² is negative for every model (Table 3): no AI sensitive model beats the naive forecast of the training-sample mean. Accuracy is worst in fiscal 2022, when training covers only the pandemic years, whose rebound patterns did not persist. Adding the AI score lowers accuracy for OLS and elastic net. It raises R² by 3.5 points for random forest and 7.8 for gradient boosting, but the gain comes almost entirely from fiscal 2023 and disappears in 2024, showing a one-year pattern, not a stable relationship.
 
-**Table 4. Long-short portfolio sorted on industry-adjusted AI exposure**
+**Table 4. Long****-****short portfolio sorted on industry-adjusted AI exposure**
 
 |  | Equal-weighted | Value-weighted |
 | --- | --- | --- |
@@ -180,7 +179,7 @@ Out-of-sample R² is negative for every model (Table 3), worst in fiscal 2022, w
 
 *Figure 4. Cumulative return of the high-minus-low AI portfolio.* The dotted line marks the release of ChatGPT.
 
-The portfolio confirms the panel result in investment terms (Table 4, Figure 4). The equal-weighted long-short portfolio earns nothing over 63 months, with a Sharpe ratio of zero. The value-weighted portfolio earns 4.6% a year (Sharpe 0.35) with a monthly alpha of 0.62% that is not significant (t = 1.40) and a maximum drawdown of 22%. Turnover is low (20% a year), so trading costs do not change the result.
+The portfolio confirms the panel result in investment terms (Table 4, Figure 4). The equal-weighted long-short portfolio earns nothing over 63 months. The value-weighted portfolio earns 4.6% a year (Sharpe 0.35) with a monthly alpha of 0.62% that is not significant (t = 1.40) and a maximum drawdown of 22%. Turnover is low (20% a year), so trading costs do not change the result.
 
 ### 3.4 Robustness and an exploratory pattern
 
@@ -190,7 +189,7 @@ One exploratory comparison, which was not pre-specified, locates the raw "AI sto
 
 ## 4. Conclusion and Implementation Risks
 
-This study tested whether an investor can judge a firm's AI implementation from its 10-K. The replicated word-embedding measure identifies with high precision which firms describe AI activity and separates AI from general digital language, but that information does not translate into growth or returns. Among firms that use rather than produce AI, disclosed AI exposure predicts neither next-year sales growth nor the returns that followed ChatGPT, and the sales result is precise enough to exclude economically relevant positive effects. Compared with Babina et al. (2024), who find growth effects for AI investment measured from hiring, the results separate higher use of AI vocabulary in public disclosures from a firm's ability to translate it into growth. For an investor, the implication is to treat AI language in annual reports as uninformative about growth and to look for evidence of AI investment instead.
+This study tested whether an investor can judge a firm's AI implementation from its 10-K. The replicated word-embedding measure identifies with high precision which firms describe AI activity and separates AI from general digital language. Among firms that use rather than produce AI, disclosed AI exposure predicts neither next-year sales growth nor the returns that followed ChatGPT, and the sales result is precise enough to exclude economically relevant positive effects. Neither co-primary success criterion is met, and the secondary criteria show no stable gain. Compared with Babina et al. (2024), who find growth effects for AI investment measured from hiring, the results separate higher use of AI vocabulary in public disclosures from a firm's ability to generate growth from AI. For an investor, the implication is to treat AI language in annual reports as uninformative about growth and to look for evidence of AI investment instead.
 
 Several risks limit deployment:
 
@@ -205,15 +204,11 @@ Separating AI substance from talk appears to require supervised or language mode
 
 ¹ Computer hardware (SIC 357), semiconductors (367), and software and IT services (737).
 
-² Settings follow Li et al. (2021): 300 dimensions, a window of five words, and a minimum count of five; the model is trained for 20 epochs (Annex B).
+² "AI" is not counted in sentences about avian influenza, which egg producers abbreviate the same way.
 
-³ AI: artificial intelligence, AI, machine learning, generative AI, deep learning, computer vision, neural network. Digital: cloud, software, SaaS, cloud-based, data analytics, digital transformation.
+³ 25 sentences, plus 25 added because the keyword "learning" mostly selected human-resources sentences.
 
-⁴ "AI" is not counted in sentences about avian influenza, which egg producers abbreviate the same way.
-
-⁵ 25 sentences, plus 25 added because the keyword "learning" mostly selected human-resources sentences.
-
-⁶ Hyperparameters (tree depth 2–4, 150 or 300 iterations) are tuned by cross-validation grouped by firm (Annex D).
+⁴ Hyperparameters (tree depth 2–4, 150 or 300 iterations) are tuned by cross-validation grouped by firm (Annex D).
 
 ## References
 
@@ -233,7 +228,7 @@ Securities and Exchange Commission [SEC] (2024, 18 March). SEC charges two inves
 
 ## Acknowledgement of Generative AI Use
 
-I acknowledge the use of Claude (Anthropic) in the preparation of this project. The prompts used included requests for feedback on research design and its consistency with the project guidelines, drafting and review of Python code for data collection, text processing, and estimation, independent second coding in the blind dictionary labelling and the specificity check, proposals for dictionary curation, and initial drafting of the manuscript. All research questions, design decisions, curation and coding decisions, interpretations, and conclusions were made or approved by me, and I take full responsibility for the accuracy of all content, citations, and calculations. A full log of decisions and of generative AI use is included in the repository (docs/decision_log.md, docs/genai_use.md).
+I acknowledge the use of Claude (Anthropic) in the preparation of this project. The prompts used included requests for feedback on research design and its consistency with the project guidelines, drafting and review of Python code for data collection, text processing, and estimation, independent second coding in the blind dictionary labelling, the manual audit, and the specificity check, proposals for dictionary curation, and initial drafting of the manuscript. All research questions, design decisions, curation and coding decisions, interpretations, and conclusions were made or approved by me, and I take full responsibility for the accuracy of all content, citations, and calculations. A full log of decisions and of generative AI use is included in the repository (docs/decision_log.md, docs/genai_use.md).
 
 ## Annexes
 
@@ -297,5 +292,3 @@ Controls. Panel tests: log assets, log employees, return on assets, leverage, R&
 | --- | --- | --- | --- |
 | Excluding producers (772) | 11.5 (p = 0.36) | 16.2 (p = 0.21) | 13.5 (p = 0.30) |
 | Including producers (865) | 31.4 (p = 0.02) | 37.7 (p = 0.01) | 22.9 (p = 0.08) |
-
-
